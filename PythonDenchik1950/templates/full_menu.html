@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <title>Меню на всю неделю</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        /* Контейнер для всей недели */
+        .week-menu {
+            display: flex;
+            gap: 40px;
+            padding: 20px;
+            overflow-x: auto; /* чтобы можно было прокручивать, если не помещается */
+        }
+
+        /* Каждый день недели — отдельная колонка */
+        .day-column {
+            min-width: 180px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 10px;
+            background: #f9f9f9;
+        }
+
+        /* Заголовок дня */
+        .day-column h2 {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+
+        /* Меню дня - горизонтально */
+        .menu-items {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap; /* чтобы блюда переносились, если не помещаются */
+            justify-content: center;
+            padding: 0;
+            list-style: none;
+        }
+
+        .menu-items li {
+            background-color: #ddd;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        a {
+            display: inline-block;
+            margin: 20px 0 0 20px;
+            text-decoration: none;
+            color: #333;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>Меню на всю неделю</h1>
+
+    <div class="week-menu">
+        {% for day, dishes in full_menu.items() %}
+            <div class="day-column">
+                <h2>{{ day }}</h2>
+                <ul class="menu-items">
+                    {% for dish in dishes %}
+                        <li>{{ dish }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endfor %}
+    </div>
+
+    <p><a href="/">На главную</a></p>
+</body>
+</html>
